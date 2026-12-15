@@ -1,0 +1,20 @@
+{
+  "short_name": "Verse of the Sun",
+  "name": "Verse of the Sun - A Universe of Dark Tales and Cosmic Adventures",
+  "icons": [
+    {
+      "src": "tesseract.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "tesseract-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000"
+}

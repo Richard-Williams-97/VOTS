@@ -1,70 +1,61 @@
-# Getting Started with Create React App
+# Verse of the Sun
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The website for **Verse of the Sun (VOTS)**, a science fiction universe by Richard Williams III.
+Live at [verseofthesun.com](https://verseofthesun.com).
 
-## Available Scripts
+Built with React (Create React App) and React Router, hosted on GitHub Pages.
 
-In the project directory, you can run:
+## Run it locally
 
-### `npm start`
+```
+npm install
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Opens at http://localhost:3000.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Add a story
 
-### `npm test`
+1. Put a plain `.txt` file in `public/story-files/`.
+   The first line becomes the title if it starts with a capital letter and is under 100 characters; otherwise the file name is used.
+2. Run `npm run update-stories` to refresh `public/story-files/file-manifest.json`.
+   (Deploying runs this for you.)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The story's page lives at `/story/<title-as-a-slug>`.
 
-### `npm run build`
+## Deploy
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+npm run deploy
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+This updates the story manifest, builds the site and pushes `build/` to the `gh-pages` branch.
+`public/CNAME` keeps the custom domain, and `homepage` in `package.json` must stay `https://verseofthesun.com`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project layout
 
-### `npm run eject`
+```
+public/
+  story-files/            story .txt files + generated manifest
+  CNAME, manifest.json    custom domain and app manifest
+  404.html                GitHub Pages redirect so deep links work
+scripts/
+  update-story-manifest.mjs   scans public/story-files and writes the manifest
+src/
+  App.js                  routes + black hole page transition wiring
+  App.css                 the whole retro arcade pixel theme
+  Components/             Header, Footer, BlackholeTransition, Tesseract (animated logo)
+  Pages/                  Home, Stories, Story, Games
+  services/               FileScannerService (loads stories in the browser)
+  Images/                 pixel art (the original sun logo is VOTSlogo.aseprite)
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Theme
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+All colours and the pixel grid are CSS variables at the top of `src/App.css`:
+`--accent` (solar amber), `--accent-dark`, `--paper` (white), `--ink` (black) and `--px` (pixel size).
+The tesseract logo and the black hole debris read these too, so changing `--accent` recolours everything.
+Fonts are self-hosted: Press Start 2P for headings and buttons, VT323 for body text.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The page transition timings and debris colours are at the top of
+`src/Components/BlackholeTransition.js`.

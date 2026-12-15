@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { scanTextFiles, getFileInfo } from '../StoryTxt/StoryService/FileScannerService.js';
+import { scanTextFiles, getFileInfo } from '../services/FileScannerService.js';
 
 const Story = () => {
   const { title } = useParams();
@@ -9,17 +9,13 @@ const Story = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    loadStory();
-  }, [title]);
-
-  const loadStory = async () => {
+  const loadStory = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
       
-      // Scan for text files in the StoryTxt folder
-      const scanResult = await scanTextFiles('./src/StoryTxt/');
+      // Load the story files listed in public/story-files
+      const scanResult = await scanTextFiles(`${process.env.PUBLIC_URL}/story-files/`);
       
       if (scanResult.success) {
         // Find the story that matches the title parameter
@@ -50,17 +46,41 @@ const Story = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [title]);
+
+  useEffect(() => {
+    loadStory();
+  }, [loadStory]);
 
   const handleBackToStories = () => {
     navigate('/stories');
   };
 
+  if (loading) {
+    return (
+      <div className="loading-terminal">
+        <div className="terminal-line">LOADING STORY...</div>
+        <div className="terminal-cursor">_</div>
+      </div>
+    );
+  }
+
+  if (error || !story) {
+    return (
+      <div className="error-terminal">
+        <div className="terminal-line">ERROR: {error || 'Story not found'}</div>
+        <button onClick={handleBackToStories} className="retry-terminal">
+          &lt; BACK TO STORIES
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="story-container">
       <div className="story-header">
         <button onClick={handleBackToStories} className="back-button">
-          ← BACK TO STORIES
+          &lt; BACK TO STORIES
         </button>
         <div className="story-title-section">
           <h1 className="story-title">{story.title}</h1>

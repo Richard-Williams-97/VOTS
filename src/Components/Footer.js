@@ -5,15 +5,15 @@ const Footer = () => {
     <footer className="footer">
   
           <div className={"footer-Spacer"}>
-            <span style={{paddingRight: "5px"}}>●</span>
+            <span className="status-dot" aria-hidden="true">■</span>
             <span>SYSTEM ONLINE</span>
           </div>
 
           <div className="flat-text">
-            <span style={{paddingRight: "5px"}}>© {new Date().getFullYear()} Verse of the Sun</span>
-            <span style={{paddingRight: "5px"}}>|</span>
-            <span style={{paddingRight: "5px"}}>All Rights Reserved</span>
-            <span style={{paddingRight: "5px"}}>|</span>
+            <span>© {new Date().getFullYear()} Verse of the Sun</span>
+            <span>|</span>
+            <span>All Rights Reserved</span>
+            <span>|</span>
             <span>Version 1.0.0</span>
           </div>
         

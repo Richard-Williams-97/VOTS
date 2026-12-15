@@ -11,7 +11,7 @@ const Games = () => {
       </div>
         {gameProjects.length > 0 ? (
           <div className="stories-grid">
-          {gameProjects.map((game, index) => (
+          {gameProjects.map((game) => (
             <div 
               key={game.id} 
               className="story-terminal"
@@ -38,8 +38,8 @@ const Games = () => {
         </div>
 
         ) : (
-          <div style={{padding: "50px"}}>
-          <div className="">
+          <div className="games-empty">
+          <div className="story-terminal story-terminal--static">
             <div className="terminal-content">
               <div className="story-title">GAMES IN PROGRESS</div>
               <div className="story-preview">

@@ -1,0 +1,15 @@
+{
+  "folderPath": "./public/story-files/",
+  "generatedAt": "2026-12-15T01:44:52.969Z",
+  "textFiles": [
+    {
+      "file": "example.txt",
+      "path": "/story-files/example.txt",
+      "title": "This is an example text file for testing the TextFileReaderService.",
+      "info": "Medium story with 12 lines (60 words)"
+    }
+  ],
+  "totalFiles": 1,
+  "scanMethod": "auto-updated",
+  "version": "1.1.0"
+}

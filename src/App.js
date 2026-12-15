@@ -1,59 +1,87 @@
-import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './Components/Header';
+import Footer from './Components/Footer';
+import BlackholeTransition from './Components/BlackholeTransition';
 import Home from './Pages/Home';
 import Stories from './Pages/Stories';
 import Story from './Pages/Story';
 import Games from './Pages/Games';
 import './App.css';
-import Footer from './Components/Footer';
-import blackhole from './Images/blackhole.svg';
 
-function BlackholeOverlay({ show }) {
-  if (!show) return null;
-  return (
-    <div className="blackhole-overlay">
-      <img src={blackhole} alt="Blackhole" className="blackhole-img" />
-    </div>
-  );
-}
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function AppRoutesWithTransition() {
+function TransitionedApp() {
   const location = useLocation();
-  const [showBlackhole, setShowBlackhole] = useState(false);
-  const [opacity, setOpacity] = useState(1);
+  // The page on screen lags behind the URL until the black hole has swallowed it
+  const [displayLocation, setDisplayLocation] = useState(location);
+  const [transition, setTransition] = useState(() =>
+    prefersReducedMotion() ? null : { mode: 'arrive', id: 0 }
+  );
+  const [suckedIn, setSuckedIn] = useState(false);
+  const [origin, setOrigin] = useState('50% 50%');
+  const containerRef = useRef(null);
+  const latestLocation = useRef(location);
+  latestLocation.current = location;
 
   useEffect(() => {
-    // Fade out current content
-    setOpacity(0);
-    
-    // Show blackhole overlay
-    setShowBlackhole(true);
-    
-    // After blackhole disappears, start fading content back in
-    const blackholeTimer = setTimeout(() => {
-      setShowBlackhole(false);
-      // Start fade in after blackhole is gone
-      setTimeout(() => {
-        setOpacity(1);
-      }, 100); // Small delay to ensure blackhole is fully gone
-    }, 1000);
-    
-    return () => {
-      clearTimeout(blackholeTimer);
-    };
-  }, [location]);
+    if (location.pathname === displayLocation.pathname) {
+      if (location.key !== displayLocation.key && !transition) setDisplayLocation(location);
+      return;
+    }
+    // A transition is already running: it swaps to the newest URL when it gets there
+    if (transition) return;
+
+    if (prefersReducedMotion()) {
+      setDisplayLocation(location);
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    // Pull the page toward the centre of the screen, wherever it is scrolled
+    const rect = containerRef.current && containerRef.current.getBoundingClientRect();
+    if (rect) {
+      setOrigin(`${window.innerWidth / 2 - rect.left}px ${window.innerHeight / 2 - rect.top}px`);
+    }
+    setSuckedIn(true);
+    setTransition({ mode: 'full', id: Date.now() });
+  }, [location, displayLocation, transition]);
+
+  const handleSwap = useCallback(() => {
+    setDisplayLocation(latestLocation.current);
+    setSuckedIn(false);
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleDone = useCallback(() => setTransition(null), []);
 
   return (
     <>
-      <BlackholeOverlay show={showBlackhole} />
-      <div className="App" style={{ opacity, transition: 'opacity 0.5s ease-in-out' }}>
-        <Routes location={location}>
-          <Route path="/" element={<Home />} />
-          <Route path="/stories" element={<Stories />} />
-          <Route path="/story/:title" element={<Story />} />
-          <Route path="/games" element={<Games />} />
-        </Routes>
+      {transition && (
+        <BlackholeTransition
+          key={transition.id}
+          mode={transition.mode}
+          onSwap={handleSwap}
+          onDone={handleDone}
+        />
+      )}
+      <div
+        ref={containerRef}
+        className={`main-container${suckedIn ? ' is-sucked-in' : ''}`}
+        style={suckedIn ? { transformOrigin: origin } : undefined}
+      >
+        <div className="App">
+          <Routes location={displayLocation}>
+            <Route path="/" element={<Home />} />
+            <Route path="/stories" element={<Stories />} />
+            <Route path="/story/:title" element={<Story />} />
+            <Route path="/games" element={<Games />} />
+          </Routes>
+        </div>
+        <Footer />
       </div>
     </>
   );
@@ -61,12 +89,9 @@ function AppRoutesWithTransition() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Header/>
-      <div className="main-container">
-        <AppRoutesWithTransition />
-        <Footer />
-      </div>
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <Header />
+      <TransitionedApp />
     </BrowserRouter>
   );
 }

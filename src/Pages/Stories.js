@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { scanTextFiles, getFileInfo } from '../StoryTxt/StoryService/FileScannerService.js';
+import { scanTextFiles, getFileInfo } from '../services/FileScannerService.js';
 
 const Stories = () => {
   const [stories, setStories] = useState([]);
@@ -17,8 +17,8 @@ const Stories = () => {
       setLoading(true);
       setError(null);
       
-      // Scan for text files in the StoryTxt folder
-      const scanResult = await scanTextFiles('./src/StoryTxt/');
+      // Load the story files listed in public/story-files
+      const scanResult = await scanTextFiles(`${process.env.PUBLIC_URL}/story-files/`);
       
       if (scanResult.success) {
         // Get detailed information for each file
@@ -50,6 +50,24 @@ const Stories = () => {
 
   
 
+  if (loading) {
+    return (
+      <div className="loading-terminal">
+        <div className="terminal-line">SCANNING STORY ARCHIVE...</div>
+        <div className="terminal-cursor">_</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-terminal">
+        <div className="terminal-line">ERROR: {error}</div>
+        <button onClick={loadStories} className="retry-terminal">RETRY</button>
+      </div>
+    );
+  }
+
   return (
     <div className="stories-container">
       <div className="stories-page-heading">
@@ -60,7 +78,10 @@ const Stories = () => {
           <div 
             key={index} 
             className="story-terminal"
+            role="link"
+            tabIndex={0}
             onClick={() => handleStoryClick(story)}
+            onKeyDown={(e) => e.key === 'Enter' && handleStoryClick(story)}
           >
             <div className="terminal-header">
               <span className="file-path">/{story.fileName}.txt</span>
