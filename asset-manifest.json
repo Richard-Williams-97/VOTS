@@ -1,15 +1,31 @@
 {
   "files": {
-    "main.css": "./static/css/main.706fd45f.css",
-    "main.js": "./static/js/main.530e86cc.js",
-    "static/media/blackhole.svg": "./static/media/blackhole.f5438c0fcb8e251874719168bec0e493.svg",
-    "static/media/starfield.png": "./static/media/starfield.1d591ffc824ac1570fcd.png",
-    "index.html": "./index.html",
-    "main.706fd45f.css.map": "./static/css/main.706fd45f.css.map",
-    "main.530e86cc.js.map": "./static/js/main.530e86cc.js.map"
+    "main.css": "/static/css/main.249873fd.css",
+    "main.js": "/static/js/main.e5b93046.js",
+    "static/media/blackhole.png": "/static/media/blackhole.88ad0728d795e03166ba.png",
+    "static/media/vt323-latin-400-normal.woff2": "/static/media/vt323-latin-400-normal.4afb1416bbf2b336e10e.woff2",
+    "static/media/vt323-latin-ext-400-normal.woff2": "/static/media/vt323-latin-ext-400-normal.058b21bcc66e7c8b9368.woff2",
+    "static/media/starfield.png": "/static/media/starfield.1d591ffc824ac1570fcd.png",
+    "static/media/press-start-2p-latin-400-normal.woff2": "/static/media/press-start-2p-latin-400-normal.78a190b9b6b23ec031c7.woff2",
+    "static/media/press-start-2p-latin-ext-400-normal.woff2": "/static/media/press-start-2p-latin-ext-400-normal.6a54f343f596a9b0386c.woff2",
+    "static/media/vt323-latin-400-normal.woff": "/static/media/vt323-latin-400-normal.a24b400fbcf7de65d1cc.woff",
+    "static/media/vt323-latin-ext-400-normal.woff": "/static/media/vt323-latin-ext-400-normal.fa387f997df9fff2d537.woff",
+    "static/media/vt323-vietnamese-400-normal.woff2": "/static/media/vt323-vietnamese-400-normal.cf8a7837dbb0e5e37654.woff2",
+    "static/media/press-start-2p-cyrillic-400-normal.woff2": "/static/media/press-start-2p-cyrillic-400-normal.57403bd67cfb28b325ba.woff2",
+    "static/media/press-start-2p-cyrillic-ext-400-normal.woff2": "/static/media/press-start-2p-cyrillic-ext-400-normal.82ece550d0bd0abb9ca1.woff2",
+    "static/media/press-start-2p-greek-400-normal.woff2": "/static/media/press-start-2p-greek-400-normal.3293ea2718c28b6c8144.woff2",
+    "static/media/press-start-2p-latin-400-normal.woff": "/static/media/press-start-2p-latin-400-normal.2055b3eaabd0b5caf11f.woff",
+    "static/media/press-start-2p-latin-ext-400-normal.woff": "/static/media/press-start-2p-latin-ext-400-normal.52212d85c63138df40e1.woff",
+    "static/media/vt323-vietnamese-400-normal.woff": "/static/media/vt323-vietnamese-400-normal.43a74da3ef631684ef1a.woff",
+    "static/media/press-start-2p-cyrillic-400-normal.woff": "/static/media/press-start-2p-cyrillic-400-normal.69d6a53da502f70dc4ee.woff",
+    "static/media/press-start-2p-cyrillic-ext-400-normal.woff": "/static/media/press-start-2p-cyrillic-ext-400-normal.b9199c0c4c2d23185303.woff",
+    "static/media/press-start-2p-greek-400-normal.woff": "/static/media/press-start-2p-greek-400-normal.b1c8973ae8a3ba03333a.woff",
+    "index.html": "/index.html",
+    "main.249873fd.css.map": "/static/css/main.249873fd.css.map",
+    "main.e5b93046.js.map": "/static/js/main.e5b93046.js.map"
   },
   "entrypoints": [
-    "static/css/main.706fd45f.css",
-    "static/js/main.530e86cc.js"
+    "static/css/main.249873fd.css",
+    "static/js/main.e5b93046.js"
   ]
 }
